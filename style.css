@@ -1,0 +1,177 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+
+html{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+body{
+    background-color: var(--bgc);
+    color: var(--ptc);
+
+}
+main{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+:root{
+
+    /* colors */
+    --bgc:black;
+    --bgc-btn:#1a1a1a;
+    --ptc:white;
+    --bgc-task:#2a2a2a;
+    --bgc-del:#ff4d4d;
+
+    /* paddings */
+    --nav-padding: 15px 30px;
+    --section-padding:15px 30px;
+    --padding-s:5px;
+    --padding-m:10px;
+    --padding-l:15px;
+    --padding-xl:20px;
+    --padding-xxl:30px;
+
+    /* border-rad */
+    --border-rad-s:5px;
+    --border-rad-m:10px;
+    --border-rad-l:15px;
+    --border-rad-xl:20px;
+    --border-rad-xxl:30px;
+    
+
+}
+
+nav{
+    padding: var(--nav-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav button{
+    background-color: var(--bgc-btn);
+    border: none;
+    outline: none;
+    color: var(--ptc);
+    padding: var(--padding-m) var(--padding-l);
+    cursor: pointer;
+    border-radius:var(--border-rad-m) ;
+}
+
+section{
+    padding: var(--section-padding);
+    display: flex;
+    justify-content: space-between; 
+    flex-grow: 1;
+    gap: var(--padding-xxl);
+    
+}
+
+.task-col{
+    background-color: var(--bgc-btn);
+    flex-grow: 1;
+    padding: var(--padding-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    border-radius: var(--border-rad-m);
+    cursor: grab;
+    transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.heading{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.task{
+    background-color: var(--bgc-task);
+    padding: var(--padding-m);
+    border-radius: var(--padding-s);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-s);
+
+}
+.task button{
+    align-self: flex-end;
+    cursor: pointer;
+    padding: var(--padding-s) var(--padding-m);
+    border-radius: var(--border-rad-s);
+    border: none;
+    background-color: var(--bgc-del);
+    color: var(--ptc);
+}
+
+.hover-over{
+    border: 2px dashed var(--ptc);
+    scale: 1.05;
+}
+
+.bg{
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: #5c59598e;
+    backdrop-filter: blur(3px);
+    /* pointer-events: none; */
+}
+
+.modal{
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active{
+    display: flex;
+
+}
+
+.center{
+    background-color:var(--bgc-btn) ;
+    padding: var(--padding-xxl);
+    border-radius: var(--border-rad-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    z-index: 10;
+}
+
+input , textarea{
+    background-color: var(--bgc-task);
+    border: none;
+    outline: none;
+    color: var(--ptc);
+    padding: var(--padding-m);
+    border-radius:var(--border-rad-s);
+}
+
+#add-new-task{
+    background-color: var(--bgc-task);
+    border: none;
+    outline: none;
+    color: var(--ptc);
+    padding: var(--padding-m) var(--padding-l);
+    cursor: pointer;
+    border-radius: var(--border-rad-m);
+    width: fit-content;
+    align-self: center;
+
+}
